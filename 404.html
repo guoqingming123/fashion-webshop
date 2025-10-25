@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>页面未找到 | MODA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2C3E50', // 深蓝色主色调
+            secondary: '#F5F5F0', // 米色辅助色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  </style>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .btn-hover {
+      transition: all 0.3s ease;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    /* 数字动画 */
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.5;
+      }
+    }
+    .animate-pulse-slow {
+      animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900 min-h-screen flex flex-col">
+  <!-- 导航栏 -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary">MODA</a>
+        
+        <!-- 桌面端导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-neutral-800 hover:text-primary transition-custom">首页</a>
+          <a href="category.html" class="text-neutral-800 hover:text-primary transition-custom">女装</a>
+          <a href="category.html?type=dresses" class="text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+          <a href="category.html?type=outerwear" class="text-neutral-800 hover:text-primary transition-custom">外套</a>
+        </div>
+        
+        <!-- 用户操作区 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-search text-lg"></i>
+          </button>
+          <a href="login.html" class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-user text-lg"></i>
+          </a>
+          <a href="cart.html" class="text-neutral-800 hover:text-primary transition-custom relative">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+          </a>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 space-y-4">
+        <a href="index.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">首页</a>
+        <a href="category.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">女装</a>
+        <a href="category.html?type=dresses" class="block py-2 text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+        <a href="category.html?type=outerwear" class="block py-2 text-neutral-800 hover:text-primary transition-custom">外套</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 flex flex-col items-center justify-center pt-16 md:pt-20 px-4">
+    <div class="max-w-3xl w-full text-center">
+      <div class="flex flex-col items-center mb-8">
+        <div class="text-9xl md:text-[12rem] font-bold text-primary/10 mb-4 animate-pulse-slow">404</div>
+        <i class="fa fa-exclamation-circle text-4xl text-primary/50 mb-6"></i>
+        <h1 class="text-2xl md:text-3xl font-bold text-neutral-900 mb-4">页面未找到</h1>
+        <p class="text-neutral-600 mb-8 max-w-lg">抱歉，您访问的页面不存在或已被移除。</p>
+      </div>
+      
+      <div class="bg-white rounded-lg shadow-sm p-8 mb-12">
+        <h2 class="text-xl font-semibold text-neutral-900 mb-6">敬请期待</h2>
+        <p class="text-neutral-600 mb-8">该功能正在开发中，我们将尽快为您带来更好的购物体验。</p>
+        <div class="flex justify-center">
+          <a href="index.html" class="px-6 py-3 bg-primary text-white rounded-md btn-hover font-medium">
+            返回首页
+          </a>
+        </div>
+      </div>
+      
+      <!-- 推荐浏览 -->
+      <div>
+        <h3 class="text-lg font-medium text-neutral-900 mb-6">您可能想浏览</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+          <a href="category.html" class="bg-white rounded-lg shadow-sm p-4 text-center hover:shadow-md transition-custom">
+            <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-3">
+              <i class="fa fa-female text-xl"></i>
+            </div>
+            <p class="text-neutral-900 font-medium">全部女装</p>
+          </a>
+          <a href="category.html?type=dresses" class="bg-white rounded-lg shadow-sm p-4 text-center hover:shadow-md transition-custom">
+            <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-3">
+              <i class="fa fa-scissors text-xl"></i>
+            </div>
+            <p class="text-neutral-900 font-medium">连衣裙</p>
+          </a>
+          <a href="category.html?type=outerwear" class="bg-white rounded-lg shadow-sm p-4 text-center hover:shadow-md transition-custom">
+            <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-3">
+              <i class="fa fa-coat text-xl"></i>
+            </div>
+            <p class="text-neutral-900 font-medium">外套</p>
+          </a>
+          <a href="index.html#new-arrivals" class="bg-white rounded-lg shadow-sm p-4 text-center hover:shadow-md transition-custom">
+            <div class="w-12 h-12 mx-auto bg-primary/10 rounded-full flex items-center justify-center text-primary mb-3">
+              <i class="fa fa-star text-xl"></i>
+            </div>
+            <p class="text-neutral-900 font-medium">新品上市</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <p class="text-neutral-500 text-sm">© 2024 MODA 电商平台. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('bg-white/95');
+        nav.classList.add('bg-white');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('bg-white/95');
+        nav.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 页面加载完成后的初始化操作
+    });
+  </script>
+</body>
+</html>

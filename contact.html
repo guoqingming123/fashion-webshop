@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>联系我们 | MODA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2C3E50', // 深蓝色主色调
+            secondary: '#F5F5F0', // 米色辅助色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+    }
+  </style>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .btn-hover {
+      transition: all 0.3s ease;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    /* FAQ手风琴效果 */
+    .faq-item {
+      border-bottom: 1px solid #E9ECEF;
+    }
+    .faq-question {
+      cursor: pointer;
+      position: relative;
+    }
+    .faq-question::after {
+      content: '\f078';
+      font-family: 'FontAwesome';
+      position: absolute;
+      right: 0;
+      transition: transform 0.3s ease;
+    }
+    .faq-question.active::after {
+      transform: rotate(180deg);
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-item.open .faq-answer {
+      max-height: 500px;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900 min-h-screen flex flex-col">
+  <!-- 导航栏 -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary">MODA</a>
+        
+        <!-- 桌面端导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-neutral-800 hover:text-primary transition-custom">首页</a>
+          <a href="category.html" class="text-neutral-800 hover:text-primary transition-custom">女装</a>
+          <a href="category.html?type=dresses" class="text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+          <a href="category.html?type=outerwear" class="text-neutral-800 hover:text-primary transition-custom">外套</a>
+        </div>
+        
+        <!-- 用户操作区 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-search text-lg"></i>
+          </button>
+          <a href="login.html" class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-user text-lg"></i>
+          </a>
+          <a href="cart.html" class="text-neutral-800 hover:text-primary transition-custom relative">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+          </a>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 space-y-4">
+        <a href="index.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">首页</a>
+        <a href="category.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">女装</a>
+        <a href="category.html?type=dresses" class="block py-2 text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+        <a href="category.html?type=outerwear" class="block py-2 text-neutral-800 hover:text-primary transition-custom">外套</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 面包屑导航 -->
+  <div class="pt-16 md:pt-20 bg-white">
+    <div class="container mx-auto px-4 py-3">
+      <div class="text-sm text-neutral-600">
+        <a href="index.html" class="hover:text-primary transition-custom">首页</a> &gt; 
+        <span class="text-neutral-900">联系我们</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 py-8">
+    <div class="container mx-auto px-4">
+      <h1 class="text-2xl font-bold text-neutral-900 mb-8">联系我们</h1>
+      
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- 联系信息和表单 -->
+        <div class="lg:w-1/2">
+          <!-- 联系信息 -->
+          <div class="bg-white rounded-lg shadow-sm p-6 mb-8">
+            <h2 class="text-lg font-bold text-neutral-900 mb-6">联系方式</h2>
+            
+            <div class="space-y-4">
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0 mt-1">
+                  <i class="fa fa-envelope"></i>
+                </div>
+                <div class="ml-4">
+                  <h3 class="font-medium text-neutral-900">电子邮箱</h3>
+                  <a href="mailto:service@modafashion.com" class="text-primary hover:text-primary/80 transition-custom">service@modafashion.com</a>
+                  <p class="text-sm text-neutral-500 mt-1">工作时间：周一至周日 9:00-22:00</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0 mt-1">
+                  <i class="fa fa-comments"></i>
+                </div>
+                <div class="ml-4">
+                  <h3 class="font-medium text-neutral-900">在线客服</h3>
+                  <p class="text-sm text-neutral-500">工作时间：周一至周日 9:00-22:00</p>
+                </div>
+              </div>
+              
+              <div class="flex items-start">
+                <div class="w-10 h-10 bg-primary/10 rounded-full flex items-center justify-center text-primary flex-shrink-0 mt-1">
+                  <i class="fa fa-map-marker"></i>
+                </div>
+                <div class="ml-4">
+                  <h3 class="font-medium text-neutral-900">办公地址</h3>
+                  <p class="text-sm text-neutral-700">上海市浦东新区张江高科技园区博云路2号</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 联系表单 -->
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-bold text-neutral-900 mb-6">发送邮件</h2>
+            
+            <form id="contact-form">
+              <div class="space-y-4">
+                <div>
+                  <label for="name" class="block text-sm font-medium text-neutral-700 mb-1">您的姓名</label>
+                  <input type="text" id="name" name="name" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" placeholder="请输入您的姓名">
+                </div>
+                
+                <div>
+                  <label for="email" class="block text-sm font-medium text-neutral-700 mb-1">电子邮箱</label>
+                  <input type="email" id="email" name="email" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" placeholder="请输入您的电子邮箱">
+                </div>
+                
+                <div>
+                  <label for="subject" class="block text-sm font-medium text-neutral-700 mb-1">主题</label>
+                  <select id="subject" name="subject" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary">
+                    <option value="">请选择咨询主题</option>
+                    <option value="order">订单问题</option>
+                    <option value="product">商品咨询</option>
+                    <option value="shipping">配送问题</option>
+                    <option value="return">退换货申请</option>
+                    <option value="account">账户问题</option>
+                    <option value="other">其他问题</option>
+                  </select>
+                </div>
+                
+                <div>
+                  <label for="message" class="block text-sm font-medium text-neutral-700 mb-1">留言内容</label>
+                  <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 border border-neutral-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary" placeholder="请详细描述您的问题或建议"></textarea>
+                </div>
+                
+                <div>
+                  <button type="submit" class="px-6 py-2 bg-primary text-white rounded-md btn-hover font-medium">
+                    发送邮件
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+        
+        <!-- FAQ -->
+        <div class="lg:w-1/2">
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h2 class="text-lg font-bold text-neutral-900 mb-6">常见问题</h2>
+            
+            <div class="space-y-2">
+              <!-- FAQ 1 -->
+              <div class="faq-item open">
+                <div class="faq-question active py-4 font-medium text-neutral-900">
+                  如何查询订单状态？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">登录您的账户后，点击页面右上角的用户图标，选择「我的订单」即可查看所有订单状态。您也可以通过邮件收到的订单确认邮件中的订单号查询。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 2 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  如何申请退换货？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">您可以在收到商品后的7天内申请无理由退换货。登录账户后，在「我的订单」中找到需要退换的订单，点击「申请退换」按钮，按照提示填写相关信息并提交申请。客服人员会在1-2个工作日内与您联系确认。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 3 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  订单多长时间能发货？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">一般情况下，我们会在您下单后的48小时内发货。如遇节假日或特殊活动期间，发货时间可能会略有延迟。您可以在订单详情页查看实时的订单状态和物流信息。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 4 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  支持哪些支付方式？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">我们支持支付宝、微信支付、银行卡支付等多种主流支付方式。在结算页面，您可以根据自己的喜好选择合适的支付方式。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 5 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  如何修改收货地址？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">在下单前，您可以在结算页面直接修改收货地址。如果订单已经提交但尚未发货，您可以联系客服申请修改收货地址。一旦订单已发货，则无法修改收货地址，建议您及时联系快递公司安排重新派送。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 6 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  如何取消订单？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">如果您想取消订单，请在订单发货前登录账户，在「我的订单」中找到相应订单，点击「取消订单」按钮。如果订单已发货，则无法在线取消，建议您在收到商品后申请退货。</p>
+                </div>
+              </div>
+              
+              <!-- FAQ 7 -->
+              <div class="faq-item">
+                <div class="faq-question py-4 font-medium text-neutral-900">
+                  会员有什么优惠？
+                </div>
+                <div class="faq-answer pb-4">
+                  <p class="text-neutral-700">注册成为我们的会员后，您将享受积分累计、生日优惠、新品预览、专属折扣等多重会员福利。消费金额越多，会员等级越高，享受的优惠也越多。</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 社交媒体 -->
+          <div class="bg-white rounded-lg shadow-sm p-6 mt-8">
+            <h2 class="text-lg font-bold text-neutral-900 mb-6">关注我们</h2>
+            
+            <div class="flex space-x-4">
+              <a href="#" class="w-12 h-12 bg-[#07C160] text-white rounded-full flex items-center justify-center btn-hover">
+                <i class="fa fa-weixin text-xl"></i>
+              </a>
+              <a href="#" class="w-12 h-12 bg-[#E6162D] text-white rounded-full flex items-center justify-center btn-hover">
+                <i class="fa fa-weibo text-xl"></i>
+              </a>
+              <a href="#" class="w-12 h-12 bg-[#1DA1F2] text-white rounded-full flex items-center justify-center btn-hover">
+                <i class="fa fa-twitter text-xl"></i>
+              </a>
+              <a href="#" class="w-12 h-12 bg-[#E4405F] text-white rounded-full flex items-center justify-center btn-hover">
+                <i class="fa fa-instagram text-xl"></i>
+              </a>
+            </div>
+            
+            <p class="text-sm text-neutral-500 mt-4">关注我们的社交媒体，获取最新产品信息和优惠活动</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <p class="text-neutral-500 text-sm">© 2024 MODA 电商平台. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('bg-white/95');
+        nav.classList.add('bg-white');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('bg-white/95');
+        nav.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // FAQ手风琴效果
+    const faqQuestions = document.querySelectorAll('.faq-question');
+    
+    faqQuestions.forEach(question => {
+      question.addEventListener('click', function() {
+        const faqItem = this.parentElement;
+        faqItem.classList.toggle('open');
+        this.classList.toggle('active');
+      });
+    });
+
+    // 联系表单提交
+    const contactForm = document.getElementById('contact-form');
+    
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 获取表单数据
+        const name = document.getElementById('name').value;
+        const email = document.getElementById('email').value;
+        const subject = document.getElementById('subject').value;
+        const message = document.getElementById('message').value;
+        
+        // 简单的表单验证
+        if (!name || !email || !subject || !message) {
+          alert('请填写完整的表单信息');
+          return;
+        }
+        
+        // 验证邮箱格式
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          alert('请输入有效的电子邮箱地址');
+          return;
+        }
+        
+        // 模拟发送邮件
+        alert('邮件发送成功，我们会尽快回复您！');
+        contactForm.reset(); // 重置表单
+      });
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 页面加载完成后的初始化操作
+    });
+  </script>
+</body>
+</html>

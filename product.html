@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简约收腰连衣裙 | MODA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2C3E50', // 深蓝色主色调
+            secondary: '#F5F5F0', // 米色辅助色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .size-btn {
+        @apply border border-neutral-300 rounded-md py-2 px-4 text-center cursor-pointer transition-custom;
+      }
+      .size-btn.active {
+        @apply border-primary text-primary bg-primary/5;
+      }
+      .color-btn {
+        @apply w-8 h-8 rounded-full border-2 border-transparent cursor-pointer transition-custom;
+      }
+      .color-btn.active {
+        @apply border-primary ring-2 ring-primary/20;
+      }
+    }
+  </style>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .image-thumbnail {
+      transition: all 0.3s ease;
+      cursor: pointer;
+      opacity: 0.7;
+    }
+    .image-thumbnail.active,
+    .image-thumbnail:hover {
+      opacity: 1;
+      border-color: #2C3E50;
+    }
+    .product-image-main img {
+      transition: transform 0.5s ease;
+    }
+    .product-image-main:hover img {
+      transform: scale(1.05);
+    }
+    .btn-hover {
+      transition: all 0.3s ease;
+    }
+    .btn-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900 min-h-screen flex flex-col">
+  <!-- 导航栏 -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary">MODA</a>
+        
+        <!-- 桌面端导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-neutral-800 hover:text-primary transition-custom">首页</a>
+          <a href="category.html" class="text-neutral-800 hover:text-primary transition-custom">女装</a>
+          <a href="category.html?type=dresses" class="text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+          <a href="category.html?type=outerwear" class="text-neutral-800 hover:text-primary transition-custom">外套</a>
+        </div>
+        
+        <!-- 用户操作区 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-search text-lg"></i>
+          </button>
+          <a href="login.html" class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-user text-lg"></i>
+          </a>
+          <a href="cart.html" class="text-neutral-800 hover:text-primary transition-custom relative">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+          </a>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 space-y-4">
+        <a href="index.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">首页</a>
+        <a href="category.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">女装</a>
+        <a href="category.html?type=dresses" class="block py-2 text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+        <a href="category.html?type=outerwear" class="block py-2 text-neutral-800 hover:text-primary transition-custom">外套</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 面包屑导航 -->
+  <div class="pt-16 md:pt-20 bg-white">
+    <div class="container mx-auto px-4 py-3">
+      <div class="text-sm text-neutral-600">
+        <a href="index.html" class="hover:text-primary transition-custom">首页</a> &gt; 
+        <a href="category.html" class="hover:text-primary transition-custom">女装</a> &gt; 
+        <a href="category.html?type=dresses" class="hover:text-primary transition-custom">连衣裙</a> &gt; 
+        <span class="text-neutral-900">简约收腰连衣裙</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 py-8">
+    <div class="container mx-auto px-4">
+      <!-- 商品信息 -->
+      <div class="flex flex-col lg:flex-row gap-8">
+        <!-- 商品图片 -->
+        <div class="lg:w-1/2">
+          <!-- 主图 -->
+          <div class="product-image-main bg-white rounded-lg overflow-hidden shadow-sm mb-4 relative" style="aspect-ratio: 1/1;">
+            <img id="main-product-image" src="https://picsum.photos/id/21/800/800" alt="简约收腰连衣裙" class="w-full h-full object-contain">
+          </div>
+          <!-- 缩略图 -->
+          <div class="flex space-x-3 overflow-x-auto pb-2">
+            <div class="image-thumbnail active w-16 h-16 rounded overflow-hidden border-2 border-primary flex-shrink-0">
+              <img src="https://picsum.photos/id/21/800/800" alt="缩略图1" class="w-full h-full object-cover">
+            </div>
+            <div class="image-thumbnail w-16 h-16 rounded overflow-hidden border-2 border-transparent flex-shrink-0">
+              <img src="https://picsum.photos/id/22/800/800" alt="缩略图2" class="w-full h-full object-cover">
+            </div>
+            <div class="image-thumbnail w-16 h-16 rounded overflow-hidden border-2 border-transparent flex-shrink-0">
+              <img src="https://picsum.photos/id/23/800/800" alt="缩略图3" class="w-full h-full object-cover">
+            </div>
+            <div class="image-thumbnail w-16 h-16 rounded overflow-hidden border-2 border-transparent flex-shrink-0">
+              <img src="https://picsum.photos/id/24/800/800" alt="缩略图4" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+        
+        <!-- 商品详情 -->
+        <div class="lg:w-1/2">
+          <div class="bg-white rounded-lg shadow-sm p-6">
+            <h1 class="text-2xl font-bold text-neutral-900 mb-2">简约收腰连衣裙</h1>
+            <div class="flex items-center mb-4">
+              <div class="flex">
+                <i class="fa fa-star text-yellow-400"></i>
+                <i class="fa fa-star text-yellow-400"></i>
+                <i class="fa fa-star text-yellow-400"></i>
+                <i class="fa fa-star text-yellow-400"></i>
+                <i class="fa fa-star-half-o text-yellow-400"></i>
+              </div>
+              <span class="ml-2 text-neutral-600">(24 评价)</span>
+              <span class="ml-4 text-sm text-neutral-500">销量: 128</span>
+            </div>
+            
+            <div class="mb-6">
+              <span class="text-3xl font-bold text-primary">¥299</span>
+              <span class="ml-3 text-lg text-neutral-500 line-through">¥399</span>
+              <span class="ml-3 text-sm bg-red-100 text-red-600 px-2 py-0.5 rounded">7.5折</span>
+            </div>
+            
+            <!-- 颜色选择 -->
+            <div class="mb-6">
+              <h3 class="text-sm font-medium text-neutral-900 mb-3">颜色</h3>
+              <div class="flex space-x-3">
+                <div class="color-btn active bg-black" title="黑色"></div>
+                <div class="color-btn bg-white border border-neutral-300" title="白色"></div>
+                <div class="color-btn bg-gray-400" title="灰色"></div>
+                <div class="color-btn bg-red-500" title="红色"></div>
+              </div>
+            </div>
+            
+            <!-- 尺码选择 -->
+            <div class="mb-6">
+              <div class="flex justify-between items-center mb-3">
+                <h3 class="text-sm font-medium text-neutral-900">尺码</h3>
+                <a href="#" class="text-sm text-primary hover:text-primary/80 transition-custom">尺码表</a>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                <div class="size-btn active">XS</div>
+                <div class="size-btn">S</div>
+                <div class="size-btn">M</div>
+                <div class="size-btn">L</div>
+                <div class="size-btn">XL</div>
+              </div>
+            </div>
+            
+            <!-- 数量选择 -->
+            <div class="mb-8">
+              <h3 class="text-sm font-medium text-neutral-900 mb-3">数量</h3>
+              <div class="flex items-center w-32">
+                <button id="decrease-btn" class="w-10 h-10 border border-neutral-300 rounded-l-md flex items-center justify-center text-neutral-600 hover:bg-neutral-100 transition-custom">
+                  <i class="fa fa-minus"></i>
+                </button>
+                <input type="number" id="quantity-input" value="1" min="1" class="w-12 h-10 border-t border-b border-neutral-300 text-center focus:outline-none">
+                <button id="increase-btn" class="w-10 h-10 border border-neutral-300 rounded-r-md flex items-center justify-center text-neutral-600 hover:bg-neutral-100 transition-custom">
+                  <i class="fa fa-plus"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- 操作按钮 -->
+            <div class="flex flex-col sm:flex-row gap-4">
+              <button id="add-to-cart-btn" class="flex-1 py-3 bg-primary text-white rounded-md btn-hover">
+                <i class="fa fa-shopping-bag mr-2"></i> 加入购物车
+              </button>
+              <button id="buy-now-btn" class="flex-1 py-3 bg-secondary text-primary font-medium rounded-md btn-hover">
+                立即购买
+              </button>
+            </div>
+            
+            <!-- 额外操作 -->
+            <div class="flex justify-center mt-6 space-x-8">
+              <button class="flex flex-col items-center text-neutral-600 hover:text-primary transition-custom">
+                <i class="fa fa-heart-o text-xl mb-1"></i>
+                <span class="text-xs">收藏</span>
+              </button>
+              <button class="flex flex-col items-center text-neutral-600 hover:text-primary transition-custom">
+                <i class="fa fa-share-alt text-xl mb-1"></i>
+                <span class="text-xs">分享</span>
+              </button>
+              <button class="flex flex-col items-center text-neutral-600 hover:text-primary transition-custom">
+                <i class="fa fa-eye text-xl mb-1"></i>
+                <span class="text-xs">查看尺码</span>
+              </button>
+            </div>
+          </div>
+          
+          <!-- 配送信息 -->
+          <div class="bg-white rounded-lg shadow-sm p-6 mt-6">
+            <h3 class="text-base font-medium text-neutral-900 mb-4">配送信息</h3>
+            <div class="space-y-3 text-sm text-neutral-700">
+              <div class="flex items-start">
+                <i class="fa fa-truck mt-1 mr-3 text-neutral-500"></i>
+                <span>全场满299元免运费，未满运费10元</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fa fa-calendar mt-1 mr-3 text-neutral-500"></i>
+                <span>预计3-5个工作日送达</span>
+              </div>
+              <div class="flex items-start">
+                <i class="fa fa-exchange mt-1 mr-3 text-neutral-500"></i>
+                <span>支持7天无理由退换货</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 商品详情和评价 -->
+      <div class="mt-12">
+        <!-- 标签切换 -->
+        <div class="bg-white rounded-t-lg shadow-sm border-b border-neutral-200">
+          <div class="flex border-b">
+            <button id="tab-detail" class="flex-1 py-4 px-6 text-center font-medium border-b-2 border-primary text-primary">
+              商品详情
+            </button>
+            <button id="tab-spec" class="flex-1 py-4 px-6 text-center font-medium border-b-2 border-transparent text-neutral-500 hover:text-neutral-700 transition-custom">
+              规格参数
+            </button>
+            <button id="tab-review" class="flex-1 py-4 px-6 text-center font-medium border-b-2 border-transparent text-neutral-500 hover:text-neutral-700 transition-custom">
+              用户评价 (24)
+            </button>
+          </div>
+        </div>
+        
+        <!-- 内容区域 -->
+        <div class="bg-white rounded-b-lg shadow-sm p-6">
+          <!-- 商品详情 -->
+          <div id="content-detail" class="space-y-8">
+            <div>
+              <img src="https://picsum.photos/id/25/1200/600" alt="商品展示" class="w-full h-auto rounded-lg">
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <img src="https://picsum.photos/id/26/600/600" alt="细节展示1" class="w-full h-auto rounded-lg">
+              <img src="https://picsum.photos/id/27/600/600" alt="细节展示2" class="w-full h-auto rounded-lg">
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-neutral-900 mb-4">产品特点</h3>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex items-start">
+                  <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                  <div>
+                    <h4 class="font-medium text-neutral-900">优质面料</h4>
+                    <p class="text-sm text-neutral-600 mt-1">采用高品质面料，柔软舒适，透气性好</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                  <div>
+                    <h4 class="font-medium text-neutral-900">收腰设计</h4>
+                    <p class="text-sm text-neutral-600 mt-1">优雅收腰设计，凸显身材曲线</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                  <div>
+                    <h4 class="font-medium text-neutral-900">简约风格</h4>
+                    <p class="text-sm text-neutral-600 mt-1">简约大气，适合多种场合穿着</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <i class="fa fa-check-circle text-primary mt-1 mr-3"></i>
+                  <div>
+                    <h4 class="font-medium text-neutral-900">精工细作</h4>
+                    <p class="text-sm text-neutral-600 mt-1">精湛工艺，品质保证</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h3 class="text-xl font-bold text-neutral-900 mb-4">尺码指南</h3>
+              <div class="overflow-x-auto">
+                <table class="w-full text-sm text-left border-collapse">
+                  <thead>
+                    <tr class="bg-neutral-100">
+                      <th class="p-3 border border-neutral-200">尺码</th>
+                      <th class="p-3 border border-neutral-200">胸围(cm)</th>
+                      <th class="p-3 border border-neutral-200">腰围(cm)</th>
+                      <th class="p-3 border border-neutral-200">臀围(cm)</th>
+                      <th class="p-3 border border-neutral-200">衣长(cm)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-3 border border-neutral-200 font-medium">XS</td>
+                      <td class="p-3 border border-neutral-200">80-84</td>
+                      <td class="p-3 border border-neutral-200">62-66</td>
+                      <td class="p-3 border border-neutral-200">86-90</td>
+                      <td class="p-3 border border-neutral-200">88</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 border border-neutral-200 font-medium">S</td>
+                      <td class="p-3 border border-neutral-200">84-88</td>
+                      <td class="p-3 border border-neutral-200">66-70</td>
+                      <td class="p-3 border border-neutral-200">90-94</td>
+                      <td class="p-3 border border-neutral-200">90</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 border border-neutral-200 font-medium">M</td>
+                      <td class="p-3 border border-neutral-200">88-92</td>
+                      <td class="p-3 border border-neutral-200">70-74</td>
+                      <td class="p-3 border border-neutral-200">94-98</td>
+                      <td class="p-3 border border-neutral-200">92</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 border border-neutral-200 font-medium">L</td>
+                      <td class="p-3 border border-neutral-200">92-96</td>
+                      <td class="p-3 border border-neutral-200">74-78</td>
+                      <td class="p-3 border border-neutral-200">98-102</td>
+                      <td class="p-3 border border-neutral-200">94</td>
+                    </tr>
+                    <tr>
+                      <td class="p-3 border border-neutral-200 font-medium">XL</td>
+                      <td class="p-3 border border-neutral-200">96-100</td>
+                      <td class="p-3 border border-neutral-200">78-82</td>
+                      <td class="p-3 border border-neutral-200">102-106</td>
+                      <td class="p-3 border border-neutral-200">96</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 规格参数 -->
+          <div id="content-spec" class="hidden">
+            <div class="space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">品牌</span>
+                  <span class="text-neutral-900">MODA</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">货号</span>
+                  <span class="text-neutral-900">MD2024SS001</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">面料</span>
+                  <span class="text-neutral-900">95% 棉，5% 氨纶</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">风格</span>
+                  <span class="text-neutral-900">简约、休闲</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">适用季节</span>
+                  <span class="text-neutral-900">春季、夏季</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">颜色</span>
+                  <span class="text-neutral-900">黑色、白色、灰色、红色</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">尺码</span>
+                  <span class="text-neutral-900">XS, S, M, L, XL</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">产地</span>
+                  <span class="text-neutral-900">中国</span>
+                </div>
+                <div class="flex">
+                  <span class="w-24 text-neutral-500">洗涤说明</span>
+                  <span class="text-neutral-900">建议手洗或机洗，水温不超过30℃</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 用户评价 -->
+          <div id="content-review" class="hidden space-y-8">
+            <!-- 评价统计 -->
+            <div class="flex flex-col md:flex-row gap-8">
+              <div class="md:w-1/4">
+                <div class="text-3xl font-bold text-primary mb-2">4.5</div>
+                <div class="flex mb-4">
+                  <i class="fa fa-star text-yellow-400"></i>
+                  <i class="fa fa-star text-yellow-400"></i>
+                  <i class="fa fa-star text-yellow-400"></i>
+                  <i class="fa fa-star text-yellow-400"></i>
+                  <i class="fa fa-star-half-o text-yellow-400"></i>
+                </div>
+                <div class="text-sm text-neutral-600">基于 24 条评价</div>
+              </div>
+              <div class="md:w-3/4">
+                <div class="space-y-2">
+                  <div class="flex items-center">
+                    <span class="text-sm text-neutral-600 w-16">5星</span>
+                    <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400" style="width: 65%"></div>
+                    </div>
+                    <span class="text-sm text-neutral-600 ml-4">65%</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="text-sm text-neutral-600 w-16">4星</span>
+                    <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400" style="width: 25%"></div>
+                    </div>
+                    <span class="text-sm text-neutral-600 ml-4">25%</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="text-sm text-neutral-600 w-16">3星</span>
+                    <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400" style="width: 10%"></div>
+                    </div>
+                    <span class="text-sm text-neutral-600 ml-4">10%</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="text-sm text-neutral-600 w-16">2星</span>
+                    <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400" style="width: 0%"></div>
+                    </div>
+                    <span class="text-sm text-neutral-600 ml-4">0%</span>
+                  </div>
+                  <div class="flex items-center">
+                    <span class="text-sm text-neutral-600 w-16">1星</span>
+                    <div class="flex-1 h-2 bg-neutral-200 rounded-full overflow-hidden">
+                      <div class="h-full bg-yellow-400" style="width: 0%"></div>
+                    </div>
+                    <span class="text-sm text-neutral-600 ml-4">0%</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- 评价筛选 -->
+            <div class="flex flex-wrap gap-2">
+              <button class="px-4 py-1 bg-primary text-white rounded-full text-sm">全部评价</button>
+              <button class="px-4 py-1 bg-white text-neutral-700 hover:bg-neutral-100 rounded-full text-sm transition-custom">有图(12)</button>
+              <button class="px-4 py-1 bg-white text-neutral-700 hover:bg-neutral-100 rounded-full text-sm transition-custom">尺码合适(8)</button>
+              <button class="px-4 py-1 bg-white text-neutral-700 hover:bg-neutral-100 rounded-full text-sm transition-custom">质量很好(15)</button>
+              <button class="px-4 py-1 bg-white text-neutral-700 hover:bg-neutral-100 rounded-full text-sm transition-custom">款式好看(18)</button>
+            </div>
+            
+            <!-- 评价列表 -->
+            <div class="space-y-6">
+              <!-- 评价1 -->
+              <div class="border-b border-neutral-200 pb-6">
+                <div class="flex items-center mb-4">
+                  <img src="https://picsum.photos/id/64/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                  <div>
+                    <div class="font-medium text-neutral-900">李小姐</div>
+                    <div class="flex mt-1">
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                    </div>
+                  </div>
+                  <div class="ml-auto text-sm text-neutral-500">2024-06-15</div>
+                </div>
+                <div class="text-neutral-800 mb-4">质量非常好，面料舒适，版型也很修身，穿着很显气质。物流也很快，很满意的一次购物体验。</div>
+                <div class="flex space-x-2">
+                  <img src="https://picsum.photos/id/36/100/100" alt="评价图片" class="w-20 h-20 object-cover rounded cursor-pointer">
+                  <img src="https://picsum.photos/id/37/100/100" alt="评价图片" class="w-20 h-20 object-cover rounded cursor-pointer">
+                </div>
+                <div class="mt-2 text-sm text-neutral-500">颜色：黑色  尺码：M</div>
+              </div>
+              
+              <!-- 评价2 -->
+              <div class="border-b border-neutral-200 pb-6">
+                <div class="flex items-center mb-4">
+                  <img src="https://picsum.photos/id/65/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                  <div>
+                    <div class="font-medium text-neutral-900">张女士</div>
+                    <div class="flex mt-1">
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                    </div>
+                  </div>
+                  <div class="ml-auto text-sm text-neutral-500">2024-06-10</div>
+                </div>
+                <div class="text-neutral-800 mb-2">款式很好看，做工也不错，就是感觉尺码稍微有点偏大，建议拍小一码。</div>
+                <div class="mt-2 text-sm text-neutral-500">颜色：白色  尺码：L</div>
+              </div>
+              
+              <!-- 评价3 -->
+              <div>
+                <div class="flex items-center mb-4">
+                  <img src="https://picsum.photos/id/66/40/40" alt="用户头像" class="w-10 h-10 rounded-full mr-4">
+                  <div>
+                    <div class="font-medium text-neutral-900">王小姐</div>
+                    <div class="flex mt-1">
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      <i class="fa fa-star-half-o text-yellow-400 text-xs"></i>
+                    </div>
+                  </div>
+                  <div class="ml-auto text-sm text-neutral-500">2024-06-05</div>
+                </div>
+                <div class="text-neutral-800 mb-4">非常喜欢这件连衣裙，收腰设计很显身材，面料也很舒服，夏天穿很清爽。已经推荐给朋友了！</div>
+                <div class="flex space-x-2">
+                  <img src="https://picsum.photos/id/38/100/100" alt="评价图片" class="w-20 h-20 object-cover rounded cursor-pointer">
+                </div>
+                <div class="mt-2 text-sm text-neutral-500">颜色：红色  尺码：S</div>
+              </div>
+            </div>
+            
+            <!-- 查看更多评价 -->
+            <div class="text-center mt-8">
+              <button class="px-6 py-2 border border-primary text-primary rounded-md hover:bg-primary hover:text-white transition-custom">
+                查看更多评价
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 相关推荐 -->
+      <div class="mt-16">
+        <div class="flex justify-between items-end mb-8">
+          <h2 class="text-2xl font-bold text-neutral-900">相关推荐</h2>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- 推荐商品1 -->
+          <div class="bg-white rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+            <a href="product.html?id=2" class="block">
+              <div class="relative overflow-hidden aspect-[3/4]">
+                <img src="https://picsum.photos/id/65/800/1000" alt="亚麻衬衫" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+              </div>
+              <div class="p-4">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">亚麻休闲衬衫</h3>
+                <p class="text-primary font-medium mt-1">¥199</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 推荐商品2 -->
+          <div class="bg-white rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+            <a href="product.html?id=3" class="block">
+              <div class="relative overflow-hidden aspect-[3/4]">
+                <img src="https://picsum.photos/id/26/800/1000" alt="高腰牛仔裤" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+              </div>
+              <div class="p-4">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">高腰显瘦牛仔裤</h3>
+                <p class="text-primary font-medium mt-1">¥329</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 推荐商品3 -->
+          <div class="bg-white rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+            <a href="product.html?id=4" class="block">
+              <div class="relative overflow-hidden aspect-[3/4]">
+                <img src="https://picsum.photos/id/27/800/1000" alt="针织开衫" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+              </div>
+              <div class="p-4">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">薄款针织开衫</h3>
+                <p class="text-primary font-medium mt-1">¥259</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 推荐商品4 -->
+          <div class="bg-white rounded-lg overflow-hidden transition-all duration-300 hover:shadow-lg">
+            <a href="product.html?id=6" class="block">
+              <div class="relative overflow-hidden aspect-[3/4]">
+                <img src="https://picsum.photos/id/29/800/1000" alt="阔腿裤" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+              </div>
+              <div class="p-4">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">宽松阔腿休闲裤</h3>
+                <p class="text-primary font-medium mt-1">¥199</p>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <p class="text-neutral-500 text-sm">© 2024 MODA 电商平台. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('bg-white/95');
+        nav.classList.add('bg-white');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('bg-white/95');
+        nav.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 图片切换功能
+    const thumbnails = document.querySelectorAll('.image-thumbnail');
+    const mainImage = document.getElementById('main-product-image');
+    
+    thumbnails.forEach(thumbnail => {
+      thumbnail.addEventListener('click', function() {
+        // 移除所有active状态
+        thumbnails.forEach(t => t.classList.remove('active'));
+        // 添加当前active状态
+        this.classList.add('active');
+        // 更新主图
+        mainImage.src = this.querySelector('img').src;
+      });
+    });
+
+    // 尺码选择功能
+    const sizeButtons = document.querySelectorAll('.size-btn');
+    
+    sizeButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        sizeButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // 颜色选择功能
+    const colorButtons = document.querySelectorAll('.color-btn');
+    
+    colorButtons.forEach(button => {
+      button.addEventListener('click', function() {
+        colorButtons.forEach(btn => btn.classList.remove('active'));
+        this.classList.add('active');
+      });
+    });
+
+    // 数量选择功能
+    const quantityInput = document.getElementById('quantity-input');
+    const decreaseBtn = document.getElementById('decrease-btn');
+    const increaseBtn = document.getElementById('increase-btn');
+    
+    decreaseBtn.addEventListener('click', function() {
+      let value = parseInt(quantityInput.value);
+      if (value > 1) {
+        quantityInput.value = value - 1;
+      }
+    });
+    
+    increaseBtn.addEventListener('click', function() {
+      let value = parseInt(quantityInput.value);
+      quantityInput.value = value + 1;
+    });
+
+    // 加入购物车功能
+    const addToCartBtn = document.getElementById('add-to-cart-btn');
+    
+    addToCartBtn.addEventListener('click', function() {
+      const quantity = quantityInput.value;
+      const selectedSize = document.querySelector('.size-btn.active').textContent;
+      const selectedColor = document.querySelector('.color-btn.active').title;
+      
+      alert(`已将 ${quantity} 件 ${selectedColor} ${selectedSize} 尺码的商品加入购物车！`);
+      
+      // 这里可以添加实际的加入购物车逻辑
+    });
+
+    // 立即购买功能
+    const buyNowBtn = document.getElementById('buy-now-btn');
+    
+    buyNowBtn.addEventListener('click', function() {
+      // 直接跳转到购物车或结算页面
+      window.location.href = 'cart.html';
+    });
+
+    // 标签页切换功能
+    const tabDetail = document.getElementById('tab-detail');
+    const tabSpec = document.getElementById('tab-spec');
+    const tabReview = document.getElementById('tab-review');
+    const contentDetail = document.getElementById('content-detail');
+    const contentSpec = document.getElementById('content-spec');
+    const contentReview = document.getElementById('content-review');
+    
+    function setActiveTab(tabElement, contentElement) {
+      // 重置所有标签和内容
+      [tabDetail, tabSpec, tabReview].forEach(tab => {
+        tab.classList.remove('border-primary', 'text-primary');
+        tab.classList.add('border-transparent', 'text-neutral-500', 'hover:text-neutral-700');
+      });
+      
+      [contentDetail, contentSpec, contentReview].forEach(content => {
+        content.classList.add('hidden');
+      });
+      
+      // 设置当前活动标签和内容
+      tabElement.classList.remove('border-transparent', 'text-neutral-500', 'hover:text-neutral-700');
+      tabElement.classList.add('border-primary', 'text-primary');
+      contentElement.classList.remove('hidden');
+    }
+    
+    tabDetail.addEventListener('click', () => setActiveTab(tabDetail, contentDetail));
+    tabSpec.addEventListener('click', () => setActiveTab(tabSpec, contentSpec));
+    tabReview.addEventListener('click', () => setActiveTab(tabReview, contentReview));
+
+    // URL参数处理
+    function getProductIdFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('id');
+    }
+
+    // 根据产品ID加载不同的产品信息（模拟）
+    function loadProductData() {
+      const productId = getProductIdFromUrl();
+      if (productId) {
+        console.log('加载产品ID:', productId);
+        // 这里可以根据产品ID加载不同的产品数据
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      loadProductData();
+    });
+  </script>
+</body>
+</html>

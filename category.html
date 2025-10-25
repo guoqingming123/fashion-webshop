@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>商品分类 | MODA</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2C3E50', // 深蓝色主色调
+            secondary: '#F5F5F0', // 米色辅助色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .filter-active {
+        @apply bg-primary text-white;
+      }
+      .filter-inactive {
+        @apply bg-white text-neutral-700 hover:bg-neutral-100;
+      }
+    }
+  </style>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+    .product-card img {
+      transition: transform 0.5s ease;
+    }
+    .product-card:hover img {
+      transform: scale(1.05);
+    }
+    .filter-dropdown {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .filter-dropdown.active {
+      max-height: 500px;
+    }
+    .filter-toggle::after {
+      content: '▼';
+      font-size: 10px;
+      margin-left: 4px;
+      transition: transform 0.3s ease;
+    }
+    .filter-toggle.active::after {
+      transform: rotate(180deg);
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900 min-h-screen flex flex-col">
+  <!-- 导航栏 -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary">MODA</a>
+        
+        <!-- 桌面端导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="index.html" class="text-neutral-800 hover:text-primary transition-custom">首页</a>
+          <a href="category.html" class="text-primary font-medium">女装</a>
+          <a href="category.html?type=dresses" class="text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+          <a href="category.html?type=outerwear" class="text-neutral-800 hover:text-primary transition-custom">外套</a>
+          <a href="category.html?type=accessories" class="text-neutral-800 hover:text-primary transition-custom">配饰</a>
+        </div>
+        
+        <!-- 用户操作区 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-search text-lg"></i>
+          </button>
+          <a href="login.html" class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-user text-lg"></i>
+          </a>
+          <a href="cart.html" class="text-neutral-800 hover:text-primary transition-custom relative">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+          </a>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 space-y-4">
+        <a href="index.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">首页</a>
+        <a href="category.html" class="block py-2 text-primary font-medium">女装</a>
+        <a href="category.html?type=dresses" class="block py-2 text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+        <a href="category.html?type=outerwear" class="block py-2 text-neutral-800 hover:text-primary transition-custom">外套</a>
+        <a href="category.html?type=accessories" class="block py-2 text-neutral-800 hover:text-primary transition-custom">配饰</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 主内容区 -->
+  <main class="flex-1 pt-16 md:pt-20">
+    <!-- 页面标题 -->
+    <section class="bg-white py-6">
+      <div class="container mx-auto px-4">
+        <h1 class="text-2xl md:text-3xl font-bold text-neutral-900">女装</h1>
+        <p class="text-neutral-600 mt-1">探索我们的精选女装系列</p>
+      </div>
+    </section>
+
+    <!-- 筛选和排序 -->
+    <section class="bg-neutral-100 py-6">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <!-- 筛选器切换（移动端） -->
+          <div class="md:hidden w-full">
+            <button id="filter-toggle-mobile" class="w-full py-2 px-4 border border-neutral-300 rounded-md flex justify-between items-center">
+              <span>筛选</span>
+              <i class="fa fa-filter"></i>
+            </button>
+          </div>
+          
+          <!-- 排序选项 -->
+          <div class="flex items-center space-x-4">
+            <span class="text-sm text-neutral-600">排序：</span>
+            <select id="sort-select" class="border border-neutral-300 rounded-md py-1 px-3 focus:outline-none focus:border-primary">
+              <option value="default">默认</option>
+              <option value="price-asc">价格从低到高</option>
+              <option value="price-desc">价格从高到低</option>
+              <option value="newest">最新上架</option>
+              <option value="bestseller">销量优先</option>
+            </select>
+          </div>
+          
+          <!-- 视图切换 -->
+          <div class="flex items-center space-x-2">
+            <button class="w-8 h-8 flex items-center justify-center border border-neutral-300 rounded bg-primary text-white">
+              <i class="fa fa-th"></i>
+            </button>
+            <button class="w-8 h-8 flex items-center justify-center border border-neutral-300 rounded hover:border-primary transition-custom">
+              <i class="fa fa-th-list"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 商品展示区 -->
+    <section class="py-8">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row gap-8">
+          <!-- 筛选侧边栏 -->
+          <aside id="filter-sidebar" class="md:w-64 bg-white rounded-lg shadow-sm p-6 hidden md:block">
+            <!-- 分类筛选 -->
+            <div class="mb-6">
+              <h3 class="text-lg font-medium mb-4">分类</h3>
+              <ul class="space-y-2">
+                <li>
+                  <a href="#" class="flex items-center justify-between text-primary font-medium">
+                    <span>全部女装</span>
+                    <span class="text-xs text-neutral-500">120</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between text-neutral-700 hover:text-primary transition-custom">
+                    <span>连衣裙</span>
+                    <span class="text-xs text-neutral-500">42</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between text-neutral-700 hover:text-primary transition-custom">
+                    <span>T恤/衬衫</span>
+                    <span class="text-xs text-neutral-500">36</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between text-neutral-700 hover:text-primary transition-custom">
+                    <span>裤装</span>
+                    <span class="text-xs text-neutral-500">28</span>
+                  </a>
+                </li>
+                <li>
+                  <a href="#" class="flex items-center justify-between text-neutral-700 hover:text-primary transition-custom">
+                    <span>外套</span>
+                    <span class="text-xs text-neutral-500">14</span>
+                  </a>
+                </li>
+              </ul>
+            </div>
+            
+            <!-- 价格筛选 -->
+            <div class="mb-6">
+              <h3 class="text-lg font-medium mb-4">价格</h3>
+              <div class="space-y-4">
+                <div class="flex items-center space-x-2">
+                  <input type="number" placeholder="最低价" class="w-full px-3 py-2 border border-neutral-300 rounded-md focus:outline-none focus:border-primary text-sm">
+                </div>
+                <div class="flex items-center space-x-2">
+                  <input type="number" placeholder="最高价" class="w-full px-3 py-2 border border-neutral-300 rounded-md focus:outline-none focus:border-primary text-sm">
+                </div>
+                <button class="w-full py-2 bg-primary text-white rounded-md hover:bg-primary/90 transition-custom">应用</button>
+              </div>
+            </div>
+            
+            <!-- 颜色筛选 -->
+            <div class="mb-6">
+              <h3 class="text-lg font-medium mb-4">颜色</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="w-8 h-8 rounded-full bg-black border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="黑色"></button>
+                <button class="w-8 h-8 rounded-full bg-white border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="白色"></button>
+                <button class="w-8 h-8 rounded-full bg-gray-400 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="灰色"></button>
+                <button class="w-8 h-8 rounded-full bg-red-500 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="红色"></button>
+                <button class="w-8 h-8 rounded-full bg-blue-500 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="蓝色"></button>
+                <button class="w-8 h-8 rounded-full bg-green-500 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="绿色"></button>
+                <button class="w-8 h-8 rounded-full bg-yellow-500 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="黄色"></button>
+                <button class="w-8 h-8 rounded-full bg-purple-500 border border-neutral-300 focus:outline-none focus:ring-2 focus:ring-primary" title="紫色"></button>
+              </div>
+            </div>
+            
+            <!-- 尺码筛选 -->
+            <div class="mb-6">
+              <h3 class="text-lg font-medium mb-4">尺码</h3>
+              <div class="flex flex-wrap gap-2">
+                <button class="w-10 h-10 rounded border border-neutral-300 flex items-center justify-center text-sm hover:border-primary transition-custom">XS</button>
+                <button class="w-10 h-10 rounded border border-neutral-300 flex items-center justify-center text-sm hover:border-primary transition-custom">S</button>
+                <button class="w-10 h-10 rounded border border-neutral-300 flex items-center justify-center text-sm hover:border-primary transition-custom">M</button>
+                <button class="w-10 h-10 rounded border border-neutral-300 flex items-center justify-center text-sm hover:border-primary transition-custom">L</button>
+                <button class="w-10 h-10 rounded border border-neutral-300 flex items-center justify-center text-sm hover:border-primary transition-custom">XL</button>
+              </div>
+            </div>
+            
+            <!-- 重置筛选 -->
+            <button class="w-full py-2 border border-neutral-300 rounded-md hover:bg-neutral-100 transition-custom">
+              重置筛选
+            </button>
+          </aside>
+          
+          <!-- 商品网格 -->
+          <div class="flex-1">
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-6">
+              <!-- 商品卡片 1 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=1" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/21/800/1000" alt="简约连衣裙" class="w-full h-full object-cover">
+                    <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">简约收腰连衣裙</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star-half-o text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(24)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥299</p>
+                  </div>
+                </a>
+              </div>
+              
+              <!-- 商品卡片 2 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=2" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/65/800/1000" alt="亚麻衬衫" class="w-full h-full object-cover">
+                    <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">亚麻休闲衬衫</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(18)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥199</p>
+                  </div>
+                </a>
+              </div>
+              
+              <!-- 商品卡片 3 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=3" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/26/800/1000" alt="高腰牛仔裤" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">高腰显瘦牛仔裤</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(36)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥329</p>
+                  </div>
+                </a>
+              </div>
+              
+              <!-- 商品卡片 4 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=4" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/27/800/1000" alt="针织开衫" class="w-full h-full object-cover">
+                    <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">薄款针织开衫</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(12)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥259</p>
+                  </div>
+                </a>
+              </div>
+              
+              <!-- 商品卡片 5 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=5" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/28/800/1000" alt="经典T恤" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">经典基础款T恤</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star-half-o text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(45)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥99</p>
+                  </div>
+                </a>
+              </div>
+              
+              <!-- 商品卡片 6 -->
+              <div class="product-card bg-white rounded-lg overflow-hidden">
+                <a href="product.html?id=6" class="block">
+                  <div class="relative overflow-hidden aspect-[3/4]">
+                    <img src="https://picsum.photos/id/29/800/1000" alt="阔腿裤" class="w-full h-full object-cover">
+                    <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+                    <div class="absolute inset-0 bg-black/0 hover:bg-black/10 transition-custom flex items-center justify-center opacity-0 hover:opacity-100">
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center mr-2 hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-eye"></i>
+                      </button>
+                      <button class="bg-white text-primary w-10 h-10 rounded-full flex items-center justify-center hover:bg-primary hover:text-white transition-custom">
+                        <i class="fa fa-shopping-bag"></i>
+                      </button>
+                    </div>
+                  </div>
+                  <div class="p-4">
+                    <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom line-clamp-2">宽松阔腿休闲裤</h3>
+                    <div class="flex items-center mt-2 mb-3">
+                      <div class="flex">
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star text-yellow-400 text-xs"></i>
+                        <i class="fa fa-star-o text-yellow-400 text-xs"></i>
+                      </div>
+                      <span class="text-xs text-neutral-500 ml-2">(28)</span>
+                    </div>
+                    <p class="text-primary font-medium">¥199</p>
+                  </div>
+                </a>
+              </div>
+            </div>
+            
+            <!-- 分页 -->
+            <div class="mt-12 flex justify-center">
+              <nav class="flex items-center space-x-1">
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-neutral-300 text-neutral-700 hover:border-primary hover:text-primary transition-custom">
+                  <i class="fa fa-chevron-left"></i>
+                </a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-primary bg-primary text-white">1</a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-neutral-300 text-neutral-700 hover:border-primary hover:text-primary transition-custom">2</a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-neutral-300 text-neutral-700 hover:border-primary hover:text-primary transition-custom">3</a>
+                <span class="w-10 h-10 flex items-center justify-center text-neutral-500">...</span>
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-neutral-300 text-neutral-700 hover:border-primary hover:text-primary transition-custom">8</a>
+                <a href="#" class="w-10 h-10 flex items-center justify-center rounded border border-neutral-300 text-neutral-700 hover:border-primary hover:text-primary transition-custom">
+                  <i class="fa fa-chevron-right"></i>
+                </a>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white py-8">
+    <div class="container mx-auto px-4">
+      <div class="text-center">
+        <p class="text-neutral-500 text-sm">© 2024 MODA 电商平台. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('bg-white/95');
+        nav.classList.add('bg-white');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('bg-white/95');
+        nav.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 移动端筛选器切换
+    const filterToggleMobile = document.getElementById('filter-toggle-mobile');
+    const filterSidebar = document.getElementById('filter-sidebar');
+    
+    if (filterToggleMobile) {
+      filterToggleMobile.addEventListener('click', function() {
+        filterSidebar.classList.toggle('hidden');
+        filterSidebar.classList.toggle('md:block');
+        filterSidebar.classList.toggle('fixed');
+        filterSidebar.classList.toggle('inset-0');
+        filterSidebar.classList.toggle('z-50');
+      });
+    }
+
+    // 排序功能
+    const sortSelect = document.getElementById('sort-select');
+    if (sortSelect) {
+      sortSelect.addEventListener('change', function() {
+        console.log('排序方式：', this.value);
+        // 这里可以添加排序逻辑
+      });
+    }
+
+    // URL参数处理
+    function getUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      return params;
+    }
+
+    // 根据URL参数设置页面状态
+    function setupPageFromUrl() {
+      const params = getUrlParams();
+      const type = params.get('type');
+      const promotion = params.get('promotion');
+      const bestseller = params.get('bestseller');
+      
+      // 根据参数更新页面标题等
+      const pageTitle = document.querySelector('h1');
+      if (pageTitle) {
+        if (type === 'dresses') {
+          pageTitle.textContent = '连衣裙';
+        } else if (type === 'outerwear') {
+          pageTitle.textContent = '外套';
+        } else if (type === 'accessories') {
+          pageTitle.textContent = '配饰';
+        } else if (promotion === 'true') {
+          pageTitle.textContent = '季末大促';
+        } else if (bestseller === 'true') {
+          pageTitle.textContent = '热销商品';
+        }
+      }
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      setupPageFromUrl();
+    });
+  </script>
+</body>
+</html>

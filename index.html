@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MODA | 现代女装电商平台</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#2C3E50', // 深蓝色主色调
+            secondary: '#F5F5F0', // 米色辅助色
+            neutral: {
+              100: '#F8F9FA',
+              200: '#E9ECEF',
+              300: '#DEE2E6',
+              400: '#CED4DA',
+              500: '#ADB5BD',
+              600: '#6C757D',
+              700: '#495057',
+              800: '#343A40',
+              900: '#212529',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+      }
+      .transition-custom {
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .hover-scale {
+        transition: transform 0.3s ease;
+      }
+      .hover-scale:hover {
+        transform: scale(1.03);
+      }
+    }
+  </style>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+    .carousel-item {
+      transition: transform 0.5s ease;
+    }
+    .carousel-indicator {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.5);
+      margin: 0 4px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .carousel-indicator.active {
+      background-color: #fff;
+    }
+    /* 自定义滚动条 */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f1f1;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c1c1c1;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #a8a8a8;
+    }
+    /* 商品卡片悬停效果 */
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+<body class="bg-neutral-100 text-neutral-900">
+  <!-- 导航栏 -->
+  <nav id="main-nav" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm z-50 transition-all duration-300 shadow-sm">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo -->
+        <a href="index.html" class="text-2xl md:text-3xl font-bold text-primary">MODA</a>
+        
+        <!-- 桌面端导航 -->
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="category.html" class="text-neutral-800 hover:text-primary transition-custom">女装</a>
+          <a href="category.html?type=dresses" class="text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+          <a href="category.html?type=outerwear" class="text-neutral-800 hover:text-primary transition-custom">外套</a>
+          <a href="category.html?type=accessories" class="text-neutral-800 hover:text-primary transition-custom">配饰</a>
+        </div>
+        
+        <!-- 用户操作区 -->
+        <div class="flex items-center space-x-4">
+          <button class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-search text-lg"></i>
+          </button>
+          <a href="login.html" class="text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-user text-lg"></i>
+          </a>
+          <a href="cart.html" class="text-neutral-800 hover:text-primary transition-custom relative">
+            <i class="fa fa-shopping-bag text-lg"></i>
+            <span class="absolute -top-2 -right-2 bg-primary text-white text-xs w-5 h-5 flex items-center justify-center rounded-full">3</span>
+          </a>
+          <!-- 移动端菜单按钮 -->
+          <button id="mobile-menu-btn" class="md:hidden text-neutral-800 hover:text-primary transition-custom">
+            <i class="fa fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 移动端导航菜单 -->
+    <div id="mobile-menu" class="md:hidden hidden bg-white border-t">
+      <div class="container mx-auto px-4 py-4 space-y-4">
+        <a href="category.html" class="block py-2 text-neutral-800 hover:text-primary transition-custom">女装</a>
+        <a href="category.html?type=dresses" class="block py-2 text-neutral-800 hover:text-primary transition-custom">连衣裙</a>
+        <a href="category.html?type=outerwear" class="block py-2 text-neutral-800 hover:text-primary transition-custom">外套</a>
+        <a href="category.html?type=accessories" class="block py-2 text-neutral-800 hover:text-primary transition-custom">配饰</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 新用户注册弹窗 -->
+  <div id="welcome-modal" class="fixed inset-0 bg-black/50 z-50 hidden flex items-center justify-center">
+    <div class="bg-white rounded-lg w-full max-w-md mx-4 p-6 shadow-xl transform transition-all">
+      <button id="close-modal" class="absolute top-4 right-4 text-neutral-500 hover:text-neutral-800">
+        <i class="fa fa-times"></i>
+      </button>
+      <div class="text-center mb-6">
+        <h3 class="text-2xl font-bold text-primary mb-2">欢迎来到 MODA</h3>
+        <p class="text-neutral-600">注册即送新人优惠券</p>
+      </div>
+      <div class="space-y-4">
+        <button class="w-full py-3 bg-primary text-white rounded-md hover:bg-primary/90 transition-custom">
+          立即注册
+        </button>
+        <div class="flex justify-center space-x-6">
+          <button class="text-xl text-[#07C160] hover:text-[#06A854] transition-custom">
+            <i class="fa fa-weixin"></i>
+          </button>
+          <button class="text-xl text-[#1677FF] hover:text-[#1466D0] transition-custom">
+            <i class="fa fa-alipay"></i>
+          </button>
+        </div>
+        <div class="text-center">
+          <button id="later-btn" class="text-neutral-500 hover:text-neutral-800 transition-custom">
+            稍后再说
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主内容区 -->
+  <main class="pt-16 md:pt-20">
+    <!-- 轮播图 -->
+    <section class="relative h-[70vh] overflow-hidden">
+      <div id="carousel" class="h-full">
+        <div class="carousel-item absolute inset-0 flex items-center">
+          <img src="https://picsum.photos/seed/fashion1/1920/1080" alt="夏季新品上市" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent flex items-center">
+            <div class="container mx-auto px-8 md:px-16">
+              <h2 class="text-4xl md:text-6xl font-bold text-white mb-4 text-shadow">夏季新品上市</h2>
+              <p class="text-xl md:text-2xl text-white mb-8 text-shadow">探索轻盈飘逸的季节风尚</p>
+              <a href="category.html" class="inline-block bg-white text-primary px-8 py-3 rounded-md hover:bg-neutral-100 transition-custom font-medium">
+                立即探索
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- 轮播指示器 -->
+      <div class="absolute bottom-6 left-0 right-0 flex justify-center space-x-2">
+        <div class="carousel-indicator active"></div>
+        <div class="carousel-indicator"></div>
+        <div class="carousel-indicator"></div>
+      </div>
+    </section>
+
+    <!-- 新品推荐 -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-end mb-10">
+          <div>
+            <h2 class="text-3xl font-bold text-neutral-900 mb-2">新品推荐</h2>
+            <p class="text-neutral-600">每周更新，引领时尚潮流</p>
+          </div>
+          <a href="category.html" class="hidden md:flex items-center text-primary hover:text-primary/80 transition-custom">
+            查看全部 <i class="fa fa-chevron-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- 商品卡片 1 -->
+          <div class="product-card">
+            <a href="product.html?id=1" class="block">
+              <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4]">
+                <img src="https://picsum.photos/id/21/800/1000" alt="简约连衣裙" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">简约收腰连衣裙</h3>
+                <p class="text-primary font-medium mt-1">¥299</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 商品卡片 2 -->
+          <div class="product-card">
+            <a href="product.html?id=2" class="block">
+              <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4]">
+                <img src="https://picsum.photos/id/65/800/1000" alt="亚麻衬衫" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">亚麻休闲衬衫</h3>
+                <p class="text-primary font-medium mt-1">¥199</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 商品卡片 3 -->
+          <div class="product-card">
+            <a href="product.html?id=3" class="block">
+              <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4]">
+                <img src="https://picsum.photos/id/26/800/1000" alt="高腰牛仔裤" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">高腰显瘦牛仔裤</h3>
+                <p class="text-primary font-medium mt-1">¥329</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 商品卡片 4 -->
+          <div class="product-card">
+            <a href="product.html?id=4" class="block">
+              <div class="relative overflow-hidden bg-neutral-100 aspect-[3/4]">
+                <img src="https://picsum.photos/id/27/800/1000" alt="针织开衫" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-primary text-white text-xs px-2 py-1 rounded">新品</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">薄款针织开衫</h3>
+                <p class="text-primary font-medium mt-1">¥259</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="mt-8 md:hidden text-center">
+          <a href="category.html" class="inline-flex items-center justify-center text-primary hover:text-primary/80 transition-custom">
+            查看全部 <i class="fa fa-chevron-right ml-2 text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 促销横幅 -->
+    <section class="py-12 bg-secondary">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center justify-between">
+          <div class="mb-6 md:mb-0">
+            <h2 class="text-3xl font-bold text-neutral-900 mb-2">季末大促</h2>
+            <p class="text-neutral-600">精选商品低至5折</p>
+          </div>
+          <a href="category.html?promotion=true" class="bg-primary text-white px-8 py-3 rounded-md hover:bg-primary/90 transition-custom font-medium">
+            立即抢购
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 热销商品 -->
+    <section class="py-16 bg-neutral-100">
+      <div class="container mx-auto px-4">
+        <div class="flex justify-between items-end mb-10">
+          <div>
+            <h2 class="text-3xl font-bold text-neutral-900 mb-2">热销商品</h2>
+            <p class="text-neutral-600">顾客最爱，口碑之选</p>
+          </div>
+          <a href="category.html?bestseller=true" class="hidden md:flex items-center text-primary hover:text-primary/80 transition-custom">
+            查看全部 <i class="fa fa-chevron-right ml-2 text-sm"></i>
+          </a>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+          <!-- 热销商品卡片 1 -->
+          <div class="product-card">
+            <a href="product.html?id=5" class="block">
+              <div class="relative overflow-hidden bg-white aspect-[3/4]">
+                <img src="https://picsum.photos/id/28/800/1000" alt="经典T恤" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">经典基础款T恤</h3>
+                <p class="text-primary font-medium mt-1">¥99</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 热销商品卡片 2 -->
+          <div class="product-card">
+            <a href="product.html?id=6" class="block">
+              <div class="relative overflow-hidden bg-white aspect-[3/4]">
+                <img src="https://picsum.photos/id/29/800/1000" alt="阔腿裤" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">宽松阔腿休闲裤</h3>
+                <p class="text-primary font-medium mt-1">¥199</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 热销商品卡片 3 -->
+          <div class="product-card">
+            <a href="product.html?id=7" class="block">
+              <div class="relative overflow-hidden bg-white aspect-[3/4]">
+                <img src="https://picsum.photos/id/30/800/1000" alt="卫衣" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">时尚宽松卫衣</h3>
+                <p class="text-primary font-medium mt-1">¥159</p>
+              </div>
+            </a>
+          </div>
+          
+          <!-- 热销商品卡片 4 -->
+          <div class="product-card">
+            <a href="product.html?id=8" class="block">
+              <div class="relative overflow-hidden bg-white aspect-[3/4]">
+                <img src="https://picsum.photos/id/31/800/1000" alt="半身裙" class="w-full h-full object-cover hover:scale-105 transition-all duration-500">
+                <span class="absolute top-2 left-2 bg-red-500 text-white text-xs px-2 py-1 rounded">热销</span>
+              </div>
+              <div class="mt-3">
+                <h3 class="text-neutral-800 font-medium hover:text-primary transition-custom">优雅A字半身裙</h3>
+                <p class="text-primary font-medium mt-1">¥179</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        
+        <div class="mt-8 md:hidden text-center">
+          <a href="category.html?bestseller=true" class="inline-flex items-center justify-center text-primary hover:text-primary/80 transition-custom">
+            查看全部 <i class="fa fa-chevron-right ml-2 text-sm"></i>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 品牌故事 -->
+    <section class="py-16 bg-white">
+      <div class="container mx-auto px-4">
+        <div class="flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-1/2">
+            <img src="https://picsum.photos/id/32/800/600" alt="品牌故事" class="w-full h-auto rounded-lg shadow-lg">
+          </div>
+          <div class="md:w-1/2">
+            <h2 class="text-3xl font-bold text-neutral-900 mb-4">我们的品牌故事</h2>
+            <p class="text-neutral-600 mb-4">MODA 致力于为现代女性提供高品质、高性价比的时尚服饰。我们相信，每个女性都应该拥有展现自我风格的机会，而不必为此付出高昂代价。</p>
+            <p class="text-neutral-600 mb-6">我们的设计团队灵感来源于全球时尚趋势，但始终保持对中国女性审美和体型的深刻理解，打造真正适合亚洲女性的服装。</p>
+            <a href="about.html" class="inline-flex items-center text-primary hover:text-primary/80 transition-custom font-medium">
+              了解更多 <i class="fa fa-arrow-right ml-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 订阅区域 -->
+    <section class="py-16 bg-primary text-white">
+      <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl font-bold mb-4">订阅我们的新品资讯</h2>
+        <p class="mb-8 max-w-xl mx-auto">第一时间获取新品发布、限时优惠和独家活动信息</p>
+        <div class="flex flex-col sm:flex-row max-w-md mx-auto gap-3">
+          <input type="email" placeholder="请输入您的邮箱地址" class="flex-1 px-4 py-3 rounded-md focus:outline-none text-neutral-900">
+          <button class="bg-white text-primary px-6 py-3 rounded-md hover:bg-neutral-100 transition-custom font-medium">
+            立即订阅
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-neutral-900 text-white pt-16 pb-8">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div>
+          <h3 class="text-xl font-bold mb-4">MODA</h3>
+          <p class="text-neutral-400 mb-4">现代女装电商平台</p>
+          <div class="flex space-x-4">
+            <a href="#" class="text-neutral-400 hover:text-white transition-custom">
+              <i class="fa fa-weibo"></i>
+            </a>
+            <a href="#" class="text-neutral-400 hover:text-white transition-custom">
+              <i class="fa fa-weixin"></i>
+            </a>
+            <a href="#" class="text-neutral-400 hover:text-white transition-custom">
+              <i class="fa fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">购物指南</h4>
+          <ul class="space-y-2 text-neutral-400">
+            <li><a href="#" class="hover:text-white transition-custom">新用户注册</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">购物流程</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">支付方式</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">常见问题</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">售后服务</h4>
+          <ul class="space-y-2 text-neutral-400">
+            <li><a href="#" class="hover:text-white transition-custom">退换货政策</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">退款说明</a></li>
+            <li><a href="#" class="hover:text-white transition-custom">投诉建议</a></li>
+            <li><a href="contact.html" class="hover:text-white transition-custom">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h4 class="font-medium mb-4">联系我们</h4>
+          <ul class="space-y-2 text-neutral-400">
+            <li class="flex items-center"><i class="fa fa-envelope-o mr-2"></i> contact@moda.com</li>
+            <li class="flex items-center"><i class="fa fa-phone mr-2"></i> 400-123-4567</li>
+            <li class="flex items-center"><i class="fa fa-map-marker mr-2"></i> 上海市浦东新区</li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="border-t border-neutral-800 pt-8 text-center text-neutral-500 text-sm">
+        <p>© 2024 MODA 电商平台. 保留所有权利.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const nav = document.getElementById('main-nav');
+      if (window.scrollY > 10) {
+        nav.classList.add('shadow-md');
+        nav.classList.remove('bg-white/95');
+        nav.classList.add('bg-white');
+      } else {
+        nav.classList.remove('shadow-md');
+        nav.classList.add('bg-white/95');
+        nav.classList.remove('bg-white');
+      }
+    });
+
+    // 移动端菜单
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    
+    mobileMenuBtn.addEventListener('click', function() {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // 新用户弹窗
+    const welcomeModal = document.getElementById('welcome-modal');
+    const closeModal = document.getElementById('close-modal');
+    const laterBtn = document.getElementById('later-btn');
+    
+    // 显示弹窗
+    setTimeout(() => {
+      welcomeModal.classList.remove('hidden');
+    }, 3000);
+    
+    // 关闭弹窗
+    function hideModal() {
+      welcomeModal.classList.add('hidden');
+    }
+    
+    closeModal.addEventListener('click', hideModal);
+    laterBtn.addEventListener('click', hideModal);
+    
+    // 点击弹窗外部关闭
+    welcomeModal.addEventListener('click', function(e) {
+      if (e.target === welcomeModal) {
+        hideModal();
+      }
+    });
+
+    // 轮播图功能（简化版）
+    let currentSlide = 0;
+    const slides = [
+      { img: 'https://picsum.photos/seed/fashion1/1920/1080', title: '夏季新品上市', desc: '探索轻盈飘逸的季节风尚' },
+      { img: 'https://picsum.photos/seed/fashion2/1920/1080', title: '限时特惠', desc: '精选商品低至5折' },
+      { img: 'https://picsum.photos/seed/fashion3/1920/1080', title: '会员专享', desc: '新会员注册即送100元优惠券' }
+    ];
+    
+    const carousel = document.getElementById('carousel');
+    const indicators = document.querySelectorAll('.carousel-indicator');
+    
+    // 初始化轮播图
+    function initCarousel() {
+      indicators.forEach((indicator, index) => {
+        indicator.addEventListener('click', () => {
+          goToSlide(index);
+        });
+      });
+      
+      // 自动轮播
+      setInterval(() => {
+        currentSlide = (currentSlide + 1) % slides.length;
+        updateCarousel();
+      }, 5000);
+    }
+    
+    function goToSlide(index) {
+      currentSlide = index;
+      updateCarousel();
+    }
+    
+    function updateCarousel() {
+      // 更新指示器
+      indicators.forEach((indicator, index) => {
+        indicator.classList.toggle('active', index === currentSlide);
+      });
+      
+      // 更新轮播内容
+      const slide = slides[currentSlide];
+      const carouselItem = carousel.querySelector('.carousel-item');
+      
+      if (carouselItem) {
+        // 创建新的轮播项
+        const newItem = document.createElement('div');
+        newItem.className = 'carousel-item absolute inset-0 flex items-center opacity-0';
+        newItem.innerHTML = `
+          <img src="${slide.img}" alt="${slide.title}" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-gradient-to-r from-black/40 to-transparent flex items-center">
+            <div class="container mx-auto px-8 md:px-16">
+              <h2 class="text-4xl md:text-6xl font-bold text-white mb-4 text-shadow">${slide.title}</h2>
+              <p class="text-xl md:text-2xl text-white mb-8 text-shadow">${slide.desc}</p>
+              <a href="category.html" class="inline-block bg-white text-primary px-8 py-3 rounded-md hover:bg-neutral-100 transition-custom font-medium">
+                立即探索
+              </a>
+            </div>
+          </div>
+        `;
+        
+        carousel.appendChild(newItem);
+        
+        // 淡出旧项，淡入新项
+        setTimeout(() => {
+          carouselItem.classList.add('opacity-0');
+          newItem.classList.add('opacity-100');
+        }, 10);
+        
+        setTimeout(() => {
+          carousel.removeChild(carouselItem);
+        }, 300);
+      }
+    }
+    
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      initCarousel();
+    });
+  </script>
+</body>
+</html>
